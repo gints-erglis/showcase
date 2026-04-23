@@ -1,0 +1,8 @@
+{
+  "name": "gints-erglis/showcase",
+  "type": "drupal-custom-module",
+  "description": "Drupal module to showcase components and patterns",
+  "require": {
+    "drupal/core": "^10 || ^11"
+  }
+}

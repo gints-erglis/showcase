@@ -1,0 +1,5 @@
+name: 'Showcase'
+type: module
+description: 'Create a demo site to showcase components and patterns.'
+package: Custom
+core_version_requirement: ^10 || ^11

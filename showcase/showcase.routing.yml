@@ -1,0 +1,17 @@
+showcase.showcase_index:
+  path: '/showcase'
+  defaults:
+    _controller: '\Drupal\showcase\Controller\ShowcaseController::index'
+    _title: 'Component Showcase'
+  requirements:
+    _permission: 'view showcase'
+
+showcase.showcase_page:
+  path: '/showcase/{name}'
+  defaults:
+    _controller: '\Drupal\showcase\Controller\ShowcaseController::page'
+    _title: 'Showcase'
+  requirements:
+    _permission: 'view showcase'
+
+

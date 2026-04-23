@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Showcase index page.
+ *
+ * Variables:
+ * - pages: array of available showcase pages.
+ */
+#}
+<div class="showcase-index">
+  <h1>Component Showcase</h1>
+  {% if pages is empty %}
+    <p>No showcase templates found. Add files to your theme's folder:
+      <code>templates/showcase/showcase--[name].html.twig</code>
+    </p>
+  {% else %}
+    <ul class="showcase-index__list">
+      {% for page in pages %}
+        <li>
+          <a href="{{ page.url }}">{{ page.label }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

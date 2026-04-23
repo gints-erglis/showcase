@@ -1,0 +1,56 @@
+<?php
+
+/**
+ * @file
+ * Showcase module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function showcase_theme(): array {
+  $templates = [];
+
+  // Showcase index template
+  $templates['wudo_showcase_index'] = [
+    'template' => 'showcase/showcase-index',
+    'path' => \Drupal::service('extension.list.module')->getPath('showcase') . '/templates',
+    'variables' => [
+      'pages' => [],
+    ],
+  ];
+
+  // Scan the default theme and its base themes for showcase templates.
+  $default_theme = \Drupal::config('system.theme')->get('default');
+  $theme_handler = \Drupal::service('theme_handler');
+  $theme_list = $theme_handler->listInfo();
+  $theme_paths = [];
+
+  // Build the theme inheritance chain (child first, then parents).
+  $current = $default_theme;
+  while ($current && isset($theme_list[$current])) {
+    $theme_paths[$current] = \Drupal::service('extension.list.theme')->getPath($current);
+    $current = $theme_list[$current]->base_theme ?? NULL;
+  }
+
+  // Scan in reverse so child theme templates override parent ones.
+  foreach (array_reverse($theme_paths) as $theme_path) {
+    $showcase_path = $theme_path . '/templates/showcase';
+    if (!is_dir($showcase_path)) {
+      continue;
+    }
+    foreach (glob($showcase_path . '/showcase--*.html.twig') as $file) {
+      $basename = basename($file, '.html.twig');
+      $name = substr($basename, strlen('showcase--'));
+      $hook = 'wudo_showcase__' . str_replace('-', '_', $name);
+
+      $templates[$hook] = [
+        'template' => 'showcase/' . $basename,
+        'path' => $theme_path . '/templates',
+        'variables' => [],
+      ];
+    }
+  }
+
+  return $templates;
+}
